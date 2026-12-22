@@ -25,17 +25,23 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Create Android project
         run: |
           mkdir fast-driver
           cd fast-driver
+
           npm init -y
+
           npm install @capacitor/core @capacitor/cli @capacitor/android
+
           npx cap init "Fast Driver" "com.zh.fastdriver" --web-dir www
+
           mkdir www
+
           cp ../Fast_Driver.html www/index.html
+
           npx cap add android
 
       - name: Build APK
@@ -49,3 +55,5 @@ jobs:
         with:
           name: Fast-Driver-APK
           path: fast-driver/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
